@@ -3,30 +3,29 @@
 ##################
 
 # Use golang (debian) as the base image
-FROM golang:1.27-trixie as tools
+FROM golang:1.27.4-trixie AS tools
 
 # Install node.js
-COPY --from=node:26-trixie-slim /usr/local /usr/local
+COPY --from=node:26.13.1-trixie-slim /usr/local /usr/local
 
 # Install golangci-lint
-COPY --from=golangci/golangci-lint:v2.13.1 /usr/bin/golangci-lint /usr/local/bin/golangci-lint
+COPY --from=golangci/golangci-lint:v2.15.0 /usr/bin/golangci-lint /usr/local/bin/golangci-lint
 
 # Install sqlc
 COPY --from=sqlc/sqlc:1.31.1 /workspace/sqlc /usr/local/bin/sqlc
 
+# Install goose
+COPY --from=ghcr.io/pressly/goose:v3.30.1 /usr/local/bin/goose /usr/local/bin/goose
+
 # Install task - Change to the official image when it's released
 # https://github.com/go-task/task/issues/1801
-COPY --from=ghcr.io/varavelio/container-tools/task:3.53.1 /usr/local/bin/task /usr/local/bin/task
+COPY --from=ghcr.io/varavelio/container-tools/task:3.54.0 /usr/local/bin/task /usr/local/bin/task
 
-# Install goose - Change to the official image when it's released
-# https://github.com/pressly/goose/issues/1093
-COPY --from=ghcr.io/varavelio/container-tools/goose:3.28.0 /usr/local/bin/goose /usr/local/bin/goose
-
-# Set build time variables
+# Build time variables
 ARG TARGETPLATFORM=unknown \
     DEBIAN_FRONTEND=noninteractive
 
-# Set environment variables
+# Environment variables
 ENV \
     CGO_ENABLED=0 \
     PIP_BREAK_SYSTEM_PACKAGES=1 \
@@ -88,10 +87,10 @@ RUN task build
 
 FROM debian:trixie-slim AS production
 
-# Set build time variables
+# Build time variables
 ARG DEBIAN_FRONTEND=noninteractive
 
-# Set environment variables
+# Environment variables
 ENV TZ=Etc/UTC
 
 # Install system dependencies and prepare system

@@ -3,6 +3,7 @@ name: pgbackweb-dev
 services:
   devcontainer:
     container_name: pbw_devcontainer
+    init: true
     build:
       context: ../
       dockerfile: ./Dockerfile
@@ -15,7 +16,6 @@ services:
       - pbw_network
     depends_on:
       - postgres
-      - adminer
       - minio
 
   postgres:
@@ -32,20 +32,9 @@ services:
     networks:
       - pbw_network
 
-  adminer:
-    container_name: pbw_adminer
-    image: adminer:4.8.1
-    ports:
-      - "8080:8080"
-    environment:
-      ADMINER_DEFAULT_SERVER: pbw_postgres
-      ADMINER_DESIGN: "lucas-sandery"
-    networks:
-      - pbw_network
-
   minio:
     container_name: pbw_minio
-    image: minio/minio:RELEASE.2024-02-12T21-02-27Z
+    image: coollabsio/minio:RELEASE.2025-10-15T17-29-55Z
     ports:
       - "9000:9000"
       - "9090:9090"
