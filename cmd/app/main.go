@@ -12,6 +12,7 @@ import (
 	"github.com/eduardolat/pgbackweb/internal/service"
 	"github.com/eduardolat/pgbackweb/internal/util/pathutil"
 	"github.com/eduardolat/pgbackweb/internal/view"
+	"github.com/eduardolat/pgbackweb/internal/view/middleware"
 	"github.com/labstack/echo/v4"
 )
 
@@ -19,6 +20,11 @@ func main() {
 	env, err := config.GetEnv()
 	if err != nil {
 		logger.FatalError("error getting environment variables", logger.KV{"error": err})
+	}
+
+	ipExtractor, err := middleware.NewIPExtractor(env.PBW_TRUSTED_PROXIES)
+	if err != nil {
+		logger.FatalError("error configuring trusted proxies", logger.KV{"error": err})
 	}
 
 	pathutil.SetPathPrefix(env.PBW_PATH_PREFIX)
@@ -47,6 +53,7 @@ func main() {
 	initSchedule(cr, servs)
 
 	app := echo.New()
+	app.IPExtractor = ipExtractor
 	app.HideBanner = true
 	app.HidePort = true
 	view.MountRouter(app, servs)

@@ -136,6 +136,8 @@ You only need to configure the following environment variables:
 
 - `PBW_PATH_PREFIX`: Optional. Path prefix for the application URL. Use this when you want to serve the application under a subpath (e.g., `/pgbackweb`). Must start with `/` and not end with `/`. Default is empty.
 
+- `PBW_TRUSTED_PROXIES`: Optional. Comma-separated trusted proxy IPs or CIDRs (IPv4/IPv6), e.g. `172.20.0.10,10.50.0.0/24`. Enables client IP detection via `X-Forwarded-For`. Empty by default: forwarded headers are ignored and clients behind the same proxy share a login rate limit. Only trust proxies you control.
+
 - `TZ`: Optional. Your [timezone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is `UTC`. This impacts logging, backup filenames and default timezone in the web interface.
 
 ## Screenshot
