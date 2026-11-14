@@ -12,9 +12,6 @@
   <a href="https://github.com/eduardolat/pgbackweb/actions/workflows/ci.yaml?query=branch%3Amain">
     <img src="https://github.com/eduardolat/pgbackweb/actions/workflows/ci.yaml/badge.svg" alt="CI Status"/>
   </a>
-  <a href="https://goreportcard.com/report/eduardolat/pgbackweb">
-    <img src="https://goreportcard.com/badge/eduardolat/pgbackweb" alt="Go Report Card"/>
-  </a>
   <a href="https://github.com/eduardolat/pgbackweb/releases/latest">
     <img src="https://img.shields.io/github/release/eduardolat/pgbackweb.svg" alt="Release Version"/>
   </a>
