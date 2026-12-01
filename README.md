@@ -78,6 +78,18 @@ PG Back Web isn't just another backup tool. It's your trusted ally in ensuring t
 - 🛡️ **Open-source trust**: Open-source code under AGPL v3 license, backed by the robust pg_dump tool.
 - 🌚 **Dark mode**: Because we all love dark mode.
 
+### Automatic recovery after PostgreSQL upgrades
+
+If a backup fails specifically because the selected `pg_dump` is older than the
+server, PG Back Web retries once using an already installed, supported client
+matching the server major. A retry is allowed only before any SQL bytes have
+been emitted. After a successful dump, the client version is saved to the
+connection settings unless those settings changed during the dump.
+
+Unsupported or missing clients require an image update. Authentication, network,
+and storage failures do not trigger version switching. A storage failure still
+marks the backup as failed even if version selection succeeded.
+
 ## Installation
 
 PG Back Web is available as a Docker image. You just need to set 3 environment variables and you're good to go!

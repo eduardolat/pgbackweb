@@ -135,12 +135,21 @@ type DumpParams struct {
 
 	// NoComments (--no-comments): Do not dump comments.
 	NoComments bool
+
+	// OnVersionChange is called only after a successful automatic retry.
+	OnVersionChange func(string)
 }
 
 // Dump runs the pg_dump command with the given parameters. It returns the SQL
 // dump as an io.Reader.
 func (Client) Dump(
 	version PGVersion, connString string, params ...DumpParams,
+) io.Reader {
+	return dumpWithVersionResolver(version, connString, installedMismatchVersion, params...)
+}
+
+func dumpWithVersionResolver(
+	version PGVersion, connString string, resolve func(string, PGVersion) (PGVersion, error), params ...DumpParams,
 ) io.Reader {
 	pickedParams := DumpParams{}
 	if len(params) > 0 {
@@ -167,20 +176,39 @@ func (Client) Dump(
 		args = append(args, "--no-comments")
 	}
 
-	errorBuffer := &bytes.Buffer{}
 	reader, writer := io.Pipe()
-	cmd := exec.Command(version.Value.PGDump, args...)
-	cmd.Stdout = writer
-	cmd.Stderr = errorBuffer
-
 	go func() {
 		defer writer.Close()
-		if err := cmd.Run(); err != nil {
-			writer.CloseWithError(fmt.Errorf(
-				"error running pg_dump v%s: %s",
-				version.Value.Version, errorBuffer.String(),
-			))
+		counter := &dumpCountingWriter{Writer: writer}
+		run := func(v PGVersion) (string, error) {
+			errorBuffer := &bytes.Buffer{}
+			cmd := exec.Command(v.Value.PGDump, args...)
+			cmd.Env = append(os.Environ(), "LC_ALL=C")
+			cmd.Stdout = counter
+			cmd.Stderr = errorBuffer
+			err := cmd.Run()
+			return errorBuffer.String(), err
 		}
+		stderr, err := run(version)
+		if err == nil {
+			return
+		}
+		if counter.written == 0 && isVersionMismatch(stderr) {
+			next, resolveErr := resolve(stderr, version)
+			if resolveErr != nil {
+				writer.CloseWithError(fmt.Errorf("pg_dump version mismatch: %w", resolveErr))
+				return
+			}
+			stderr, err = run(next)
+			if err == nil {
+				if pickedParams.OnVersionChange != nil {
+					pickedParams.OnVersionChange(next.Value.Version)
+				}
+				return
+			}
+			version = next
+		}
+		writer.CloseWithError(fmt.Errorf("error running pg_dump v%s: %s (%v)", version.Value.Version, stderr, err))
 	}()
 
 	return reader
