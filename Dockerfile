@@ -43,6 +43,7 @@ RUN set -e && \
     postgresql-client-13 postgresql-client-14 \
     postgresql-client-15 postgresql-client-16 \
     postgresql-client-17 postgresql-client-18 \
+    postgresql-client-19 \
     # Install development APT packages
     curl git zip p7zip-full tree ripgrep \
     python3 python3-pip && \
@@ -104,7 +105,8 @@ RUN set -e && \
     wget unzip tzdata ca-certificates \
     postgresql-client-13 postgresql-client-14 \
     postgresql-client-15 postgresql-client-16 \
-    postgresql-client-17 postgresql-client-18 && \
+    postgresql-client-17 postgresql-client-18 \
+    postgresql-client-19 && \
     rm -rf /var/lib/apt/lists/* && \
     # Create group and user
     groupadd -g 65532 nonroot && \

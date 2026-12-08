@@ -70,7 +70,7 @@ PG Back Web isn't just another backup tool. It's your trusted ally in ensuring t
 - 📅 **Scheduled backups**: Set it and forget it. PG Back Web takes care of the rest.
 - 📈 **Backup monitoring**: Visualize the status of your backups with execution logs.
 - 📤 **Instant download & restore**: Restore and download your backups when you need them, directly from the web interface.
-- 🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, and 18.
+- 🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, 18, and 19.
 - 📁 **Local & S3 storage**: Store backups locally or add as many S3 buckets as you want for greater flexibility.
 - ❤️‍🩹 **Health checks**: Automatically check the health of your databases and destinations.
 - 🔔 **Webhooks**: Get notified when a backup finishes, failed, health check fails, or other events.
