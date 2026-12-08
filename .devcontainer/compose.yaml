@@ -22,13 +22,13 @@ services:
 
   postgres:
     container_name: pbw_postgres
-    image: postgres:16
+    image: postgres:19
     environment:
       POSTGRES_USER: postgres
       POSTGRES_DB: pgbackweb
       POSTGRES_PASSWORD: password
     volumes:
-      - pbw_vol_postgres:/var/lib/postgresql/data
+      - pbw_vol_postgres:/var/lib/postgresql
     ports:
       - "5432:5432"
     networks:
