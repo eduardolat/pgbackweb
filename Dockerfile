@@ -37,16 +37,17 @@ RUN set -e && \
     # https://www.postgresql.org/download/linux/debian/
     apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common && \
     /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && \
-    # Install required APT packages
+    # Install APT packages
     apt-get update -qq && apt-get install -yqq --no-install-recommends \
-    wget unzip tzdata ca-certificates \
+    tzdata ca-certificates wget unzip curl \
+    git zip p7zip-full tree ripgrep jq yq \
+    dnsutils iputils-ping iproute2 netcat-openbsd procps \
+    python3 python3-pip \
+    # Install PostgreSQL clients
     postgresql-client-13 postgresql-client-14 \
     postgresql-client-15 postgresql-client-16 \
     postgresql-client-17 postgresql-client-18 \
-    postgresql-client-19 \
-    # Install development APT packages
-    curl git zip p7zip-full tree ripgrep \
-    python3 python3-pip && \
+    postgresql-client-19 && \
     rm -rf /var/lib/apt/lists/* && \
     # Git config
     git config --global --add safe.directory '*' && \
@@ -100,9 +101,10 @@ RUN set -e && \
     # https://www.postgresql.org/download/linux/debian/
     apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common && \
     /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && \
-    # Install required APT packages
+    # Install APT packages
     apt-get update -qq && apt-get install -yqq --no-install-recommends \
-    wget unzip tzdata ca-certificates \
+    wget unzip tzdata ca-certificates curl iputils-ping \
+    # Install PostgreSQL clients
     postgresql-client-13 postgresql-client-14 \
     postgresql-client-15 postgresql-client-16 \
     postgresql-client-17 postgresql-client-18 \
