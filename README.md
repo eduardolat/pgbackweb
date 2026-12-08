@@ -135,7 +135,16 @@ You only need to configure the following environment variables:
 
 - `PBW_TRUSTED_PROXIES`: Optional. Comma-separated trusted proxy IPs or CIDRs (IPv4/IPv6), e.g. `172.20.0.10,10.50.0.0/24`. Enables client IP detection via `X-Forwarded-For`. Empty by default: forwarded headers are ignored and clients behind the same proxy share a login rate limit. Only trust proxies you control.
 
+- `PBW_WEBHOOK_ALLOWED_CIDRS`: Optional. Comma-separated IPs or CIDRs (IPv4/IPv6) that webhooks can reach besides public addresses, e.g. `10.50.0.25,172.20.0.0/24`. Empty by default. Only allow networks you control.
+
 - `TZ`: Optional. Your [timezone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is `UTC`. This impacts logging, backup filenames and default timezone in the web interface.
+
+## Webhooks
+
+- Webhooks can only reach public addresses by default. To send them to a service on your own network, add its IP or CIDR to `PBW_WEBHOOK_ALLOWED_CIDRS`.
+- Webhooks connect directly to their destination and ignore `HTTP_PROXY` and `HTTPS_PROXY`.
+- Up to 64 KiB of each response body is saved; longer bodies are cut off. Responses with more than 32 KiB of headers are rejected.
+- If a webhook can't be delivered, the reason is written to the logs.
 
 ## Screenshot
 

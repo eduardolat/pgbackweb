@@ -30,7 +30,7 @@ func New(
 	env config.Env, dbgen *dbgen.Queries,
 	cr *cron.Cron, ints *integration.Integration,
 ) *Service {
-	webhooksService := webhooks.New(dbgen)
+	webhooksService := webhooks.New(env, dbgen)
 	authService := auth.New(env, dbgen)
 	databasesService := databases.New(env, dbgen, ints, webhooksService)
 	destinationsService := destinations.New(env, dbgen, ints, webhooksService)

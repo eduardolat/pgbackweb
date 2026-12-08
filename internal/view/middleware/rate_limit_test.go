@@ -56,12 +56,8 @@ func TestRateLimitWithTrustedProxies(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			extractor, err := NewIPExtractor(tt.proxies)
-			if err != nil {
-				t.Fatal(err)
-			}
 			app := echo.New()
-			app.IPExtractor = extractor
+			app.IPExtractor = NewIPExtractor(tt.proxies)
 			handled := 0
 			app.POST("/auth/login", func(c echo.Context) error {
 				handled++

@@ -14,6 +14,11 @@ import (
 	"github.com/eduardolat/pgbackweb/internal/logger"
 )
 
+const (
+	maxWebhookResponseBodyBytes = 64 << 10
+	webhookTruncationNotice     = "\n[Response truncated to 64 KiB]"
+)
+
 // SendWebhookRequest sends a webhook request to the given webhook and
 // stores the result in the database.
 func (s *Service) SendWebhookRequest(
@@ -35,7 +40,6 @@ func (s *Service) SendWebhookRequest(
 		return fmt.Errorf("error parsing headers: %w", err)
 	}
 
-	client := http.Client{Timeout: time.Second * 30}
 	req, err := http.NewRequestWithContext(
 		ctx, webhook.Method, webhook.Url, bodyReader,
 	)
@@ -48,7 +52,7 @@ func (s *Service) SendWebhookRequest(
 		req.Header.Set(k, v)
 	}
 
-	res, err := client.Do(req)
+	res, err := s.client.Do(req)
 	if err != nil {
 		return fmt.Errorf("error sending request: %w", err)
 	}
@@ -59,10 +63,19 @@ func (s *Service) SendWebhookRequest(
 		return fmt.Errorf("error marshalling response headers: %w", err)
 	}
 
-	resBody, err := io.ReadAll(res.Body)
+	resBodyBytes, err := io.ReadAll(io.LimitReader(res.Body, maxWebhookResponseBodyBytes+1))
 	if err != nil {
 		return fmt.Errorf("error reading response body: %w", err)
 	}
+
+	resBody := string(resBodyBytes)
+	if len(resBody) > maxWebhookResponseBodyBytes {
+		prefix := resBody[:maxWebhookResponseBodyBytes-len(webhookTruncationNotice)]
+		resBody = prefix + webhookTruncationNotice
+	}
+
+	// PostgreSQL text cannot store invalid UTF-8 or NUL bytes.
+	resBody = strings.ReplaceAll(strings.ToValidUTF8(resBody, ""), "\x00", "")
 
 	_, err = s.dbgen.WebhooksServiceCreateWebhookExecution(
 		ctx, dbgen.WebhooksServiceCreateWebhookExecutionParams{
@@ -72,7 +85,7 @@ func (s *Service) SendWebhookRequest(
 			ReqBody:    webhook.Body,
 			ResStatus:  sql.NullInt16{Int16: int16(res.StatusCode), Valid: true},
 			ResHeaders: sql.NullString{String: string(resHeaders), Valid: true},
-			ResBody:    sql.NullString{String: string(resBody), Valid: true},
+			ResBody:    sql.NullString{String: resBody, Valid: true},
 			ResDuration: sql.NullInt32{
 				Int32: int32(time.Since(timeStart).Milliseconds()),
 				Valid: true,

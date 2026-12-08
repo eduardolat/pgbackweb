@@ -22,11 +22,6 @@ func main() {
 		logger.FatalError("error getting environment variables", logger.KV{"error": err})
 	}
 
-	ipExtractor, err := middleware.NewIPExtractor(env.PBW_TRUSTED_PROXIES)
-	if err != nil {
-		logger.FatalError("error configuring trusted proxies", logger.KV{"error": err})
-	}
-
 	pathutil.SetPathPrefix(env.PBW_PATH_PREFIX)
 
 	cr, err := cron.New()
@@ -53,7 +48,7 @@ func main() {
 	initSchedule(cr, servs)
 
 	app := echo.New()
-	app.IPExtractor = ipExtractor
+	app.IPExtractor = middleware.NewIPExtractor(env.PBW_TRUSTED_PROXIES)
 	app.HideBanner = true
 	app.HidePort = true
 	view.MountRouter(app, servs)

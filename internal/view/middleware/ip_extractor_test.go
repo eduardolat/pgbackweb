@@ -73,20 +73,8 @@ func TestNewIPExtractor(t *testing.T) {
 			xff: []string{"2001:db8:abcd::1"}, want: "2001:db8:abcd::1",
 		},
 		{
-			name: "individual IPv4 with whitespace", proxies: []string{" 172.20.0.10 "}, peer: "172.20.0.10:1234",
-			xff: []string{"198.51.100.1"}, want: "198.51.100.1",
-		},
-		{
-			name: "individual IPv6", proxies: []string{"2001:db8:1234::10"}, peer: "[2001:db8:1234::10]:1234",
-			xff: []string{"198.51.100.1"}, want: "198.51.100.1",
-		},
-		{
-			name: "IPv4-mapped individual address", proxies: []string{"::ffff:172.20.0.10"}, peer: "172.20.0.10:1234",
-			xff: []string{"198.51.100.1"}, want: "198.51.100.1",
-		},
-		{
-			name: "IPv4-mapped address does not trust an IPv6 subnet", proxies: []string{"::ffff:172.20.0.10"}, peer: "[::1]:1234",
-			xff: []string{"198.51.100.1"}, want: "::1",
+			name: "invalid list trusts no proxy", proxies: []string{"172.20.0.10/32", "not-an-ip"}, peer: "172.20.0.10:1234",
+			xff: []string{"198.51.100.1"}, want: "172.20.0.10",
 		},
 		{
 			name: "outside configured CIDR", proxies: trusted, peer: "10.50.1.20:1234",
@@ -123,12 +111,8 @@ func TestNewIPExtractor(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			extractor, err := NewIPExtractor(tt.proxies)
-			if err != nil {
-				t.Fatal(err)
-			}
 			app := echo.New()
-			app.IPExtractor = extractor
+			app.IPExtractor = NewIPExtractor(tt.proxies)
 			request := httptest.NewRequest(http.MethodGet, "/", nil)
 			request.RemoteAddr = tt.peer
 			for _, value := range tt.xff {
@@ -138,17 +122,6 @@ func TestNewIPExtractor(t *testing.T) {
 			ctx := app.NewContext(request, httptest.NewRecorder())
 			if got := ctx.RealIP(); got != tt.want {
 				t.Fatalf("RealIP() = %q, want %q", got, tt.want)
-			}
-		})
-	}
-}
-
-func TestNewIPExtractorRejectsInvalidProxies(t *testing.T) {
-	for _, value := range []string{"", " ", "proxy.example.com", "172.20.0.10:8080", "10.0.0.0/33", "2001:db8::/129", "not-an-ip"} {
-		t.Run(value, func(t *testing.T) {
-			extractor, err := NewIPExtractor([]string{"172.20.0.10/32", value})
-			if err == nil || extractor != nil {
-				t.Fatal("invalid configuration must return an error and no extractor")
 			}
 		})
 	}

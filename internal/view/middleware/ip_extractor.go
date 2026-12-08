@@ -1,18 +1,19 @@
 package middleware
 
 import (
-	"fmt"
 	"net"
-	"strings"
 
+	"github.com/eduardolat/pgbackweb/internal/config"
 	"github.com/labstack/echo/v4"
 )
 
 // NewIPExtractor uses the socket peer unless explicitly trusted proxies supply
-// X-Forwarded-For. Invalid proxy IP addresses or CIDRs return an error.
-func NewIPExtractor(trustedProxies []string) (echo.IPExtractor, error) {
-	if len(trustedProxies) == 0 {
-		return echo.ExtractIPDirect(), nil
+// X-Forwarded-For.
+func NewIPExtractor(trustedProxies []string) echo.IPExtractor {
+	// GetEnv rejects invalid entries; if any remain, no proxy is trusted.
+	proxies, _ := config.ParseIPPrefixes(trustedProxies)
+	if len(proxies) == 0 {
+		return echo.ExtractIPDirect()
 	}
 
 	// Echo trusts private, loopback and link-local addresses by default.
@@ -22,22 +23,12 @@ func NewIPExtractor(trustedProxies []string) (echo.IPExtractor, error) {
 		echo.TrustLoopback(false),
 		echo.TrustLinkLocal(false),
 	}
-	for _, proxy := range trustedProxies {
-		address := strings.TrimSpace(proxy)
-		if ip := net.ParseIP(address); ip != nil {
-			address = ip.String()
-			if ip.To4() != nil {
-				address += "/32"
-			} else {
-				address += "/128"
-			}
-		}
-		_, network, err := net.ParseCIDR(address)
-		if err != nil {
-			return nil, fmt.Errorf("invalid PBW_TRUSTED_PROXIES entry %q: %w", proxy, err)
-		}
-		options = append(options, echo.TrustIPRange(network))
+	for _, proxy := range proxies {
+		options = append(options, echo.TrustIPRange(&net.IPNet{
+			IP:   proxy.Addr().AsSlice(),
+			Mask: net.CIDRMask(proxy.Bits(), proxy.Addr().BitLen()),
+		}))
 	}
 
-	return echo.ExtractIPFromXFFHeader(options...), nil
+	return echo.ExtractIPFromXFFHeader(options...)
 }
