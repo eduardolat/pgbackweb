@@ -12,6 +12,8 @@ services:
       - ../:/workspaces/pgbackweb
     ports:
       - "8085:8085"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - pbw_network
     depends_on:
