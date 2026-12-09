@@ -8,6 +8,7 @@ tasks:
     cmds:
       - task: deps
       - task: checkdeps
+      - task: format
       - task: lint
       - task: test
       - task: build
@@ -118,7 +119,7 @@ tasks:
     desc: Tidy the go.mod file
     cmd: go mod tidy
 
-  fmt:
+  format:
     desc: Format the go and js files
     cmds:
       - go fmt ./...
