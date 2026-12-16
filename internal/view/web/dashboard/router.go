@@ -3,7 +3,6 @@ package dashboard
 import (
 	"github.com/eduardolat/pgbackweb/internal/service"
 	"github.com/eduardolat/pgbackweb/internal/view/middleware"
-	"github.com/eduardolat/pgbackweb/internal/view/web/dashboard/about"
 	"github.com/eduardolat/pgbackweb/internal/view/web/dashboard/backups"
 	"github.com/eduardolat/pgbackweb/internal/view/web/dashboard/databases"
 	"github.com/eduardolat/pgbackweb/internal/view/web/dashboard/destinations"
@@ -28,5 +27,4 @@ func MountRouter(
 	restorations.MountRouter(parent.Group("/restorations"), mids, servs)
 	webhooks.MountRouter(parent.Group("/webhooks"), mids, servs)
 	profile.MountRouter(parent.Group("/profile"), mids, servs)
-	about.MountRouter(parent.Group("/about"), mids, servs)
 }

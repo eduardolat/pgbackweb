@@ -98,13 +98,6 @@ func dashboardAside() nodx.Node {
 				pathutil.BuildPath("/dashboard/profile"),
 				false,
 			),
-
-			dashboardAsideItem(
-				lucide.Info,
-				"About",
-				pathutil.BuildPath("/dashboard/about"),
-				false,
-			),
 		),
 	)
 }
