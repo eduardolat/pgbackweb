@@ -98,6 +98,13 @@ func dashboardAside() nodx.Node {
 				pathutil.BuildPath("/dashboard/profile"),
 				false,
 			),
+
+			dashboardAsideItem(
+				lucide.Download,
+				"Export data",
+				pathutil.BuildPath("/dashboard/export-data"),
+				false,
+			),
 		),
 	)
 }

@@ -1,0 +1,111 @@
+"""
+Export format for moving PG Back Web configuration to UFO Backup.
+
+The format identifier and version let importers distinguish this payload
+from later UFO Backup exports, which should reuse this mechanism with a
+higher version.
+"""
+
+const exportFormat = "pgbackweb-export"
+const exportVersion = 1
+
+""" PostgreSQL major versions PG Back Web can target. """
+enum ExportPgVersion {
+  V13 = "13"
+  V14 = "14"
+  V15 = "15"
+  V16 = "16"
+  V17 = "17"
+  V18 = "18"
+  V19 = "19"
+}
+
+""" Webhook trigger events. """
+enum ExportWebhookEventType {
+  DatabaseHealthy = "database_healthy"
+  DatabaseUnhealthy = "database_unhealthy"
+  DestinationHealthy = "destination_healthy"
+  DestinationUnhealthy = "destination_unhealthy"
+  ExecutionSuccess = "execution_success"
+  ExecutionFailed = "execution_failed"
+}
+
+""" HTTP methods a webhook can use. """
+enum ExportWebhookMethod {
+  Get = "GET"
+  Post = "POST"
+}
+
+""" A PG Back Web database connection, with credentials in plain text. """
+type ExportDatabase {
+  id string
+  name string
+  connectionString string
+  pgVersion ExportPgVersion
+  createdAt datetime
+  updatedAt? datetime
+}
+
+""" A PG Back Web S3 destination, with credentials in plain text. """
+type ExportDestination {
+  id string
+  name string
+  bucketName string
+  accessKey string
+  secretKey string
+  region string
+  endpoint string
+  createdAt datetime
+  updatedAt? datetime
+}
+
+""" A PG Back Web backup task and its pg_dump options. """
+type ExportBackup {
+  id string
+  name string
+  databaseId string
+  destinationId? string
+  isLocal bool
+  cronExpression string
+  timeZone string
+  isActive bool
+  destDir string
+  retentionDays int
+  optDataOnly bool
+  optSchemaOnly bool
+  optClean bool
+  optIfExists bool
+  optCreate bool
+  optNoComments bool
+  createdAt datetime
+  updatedAt? datetime
+}
+
+""" A PG Back Web webhook. headers and body keep their stored JSON text. """
+type ExportWebhook {
+  id string
+  name string
+  isActive bool
+  eventType ExportWebhookEventType
+  targetIds string[]
+  url string
+  method ExportWebhookMethod
+  headers? string
+  body? string
+  createdAt datetime
+  updatedAt? datetime
+}
+
+"""
+Root export payload. Secrets are exported decrypted on purpose, so any
+export file must be treated as a credential file.
+"""
+type Export {
+  format string
+  version int
+  exportedAt datetime
+  databases ExportDatabase[]
+  destinations ExportDestination[]
+  backups ExportBackup[]
+  webhooks ExportWebhook[]
+}

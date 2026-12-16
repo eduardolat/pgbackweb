@@ -87,6 +87,11 @@ tasks:
       postgres "{{.PBW_POSTGRES_CONN_STRING}}"
       {{.CLI_ARGS}}
 
+  gen:vdl:
+    desc: Generate VDL files
+    silent: true
+    cmd: vdl generate
+
   gen:db:
     desc: Generate sqlc files
     silent: true
