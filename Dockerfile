@@ -125,8 +125,13 @@ WORKDIR /home/nonroot
 COPY --from=builder --chown=nonroot:nonroot /workspaces/pgbackweb/dist/app /usr/local/bin/pgbackweb
 COPY --from=builder --chown=nonroot:nonroot /workspaces/pgbackweb/dist/change-password /usr/local/bin/change-password
 
+# Migrations run on every container start (see entrypoint script).
+COPY --from=tools /usr/local/bin/goose /usr/local/bin/goose
+COPY internal/database/migrations /usr/local/share/pgbackweb/migrations
+COPY --chmod=755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
 USER nonroot
 
 EXPOSE 8085
 
-ENTRYPOINT ["/usr/local/bin/pgbackweb"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
