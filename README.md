@@ -38,13 +38,6 @@ Thank you to the following sponsors for supporting PG Back Web! Your contributio
 <table>
   <tr>
     <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="100" alt="Become a sponsor"/>
-        <br />
-        Become a sponsor
-      </a>
-    </td>
-    <td align="center">
       <a href="https://fetchgoat.com?utm_source=pgbackweb&utm_medium=referral&utm_campaign=sponsorship">
         <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/assets/sponsors/FetchGoat.png" height="100" alt="FetchGoat - Simplifying Logistics"/>
         <br />
@@ -165,59 +158,6 @@ In this link you can see a list of features that have been confirmed for future 
 <a href="https://github.com/eduardolat/pgbackweb/issues?q=is%3Aissue+is%3Aopen+label%3A%22confirmed+next+step%22">
   Next steps ⏭️
 </a>
-
-## Become a Sponsor
-
-🙏 Thank you to the incredible sponsors for supporting this project! Your contributions help keep PG Back Web running and growing. If you'd like to join and become a sponsor, please visit the [sponsorship page](https://buymeacoffee.com/eduardolat) and be part of something great! 🚀
-
-### 🥇 Gold Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="150" alt="Become a gold sponsor"/>
-        <br />
-        Become a gold sponsor
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://fetchgoat.com?utm_source=pgbackweb&utm_medium=referral&utm_campaign=sponsorship">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/assets/sponsors/FetchGoat.png" height="150" alt="FetchGoat - Simplifying Logistics"/>
-        <br />
-        FetchGoat - Simplifying Logistics
-      </a>
-    </td>
-  </tr>
-</table>
-
-### 🥈 Silver Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="100" alt="Become a silver sponsor"/>
-        <br />
-        Become a silver sponsor
-      </a>
-    </td>
-  </tr>
-</table>
-
-### 🥉 Bronze Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="80" alt="Become a bronze sponsor"/>
-        <br />
-        Become a bronze sponsor
-      </a>
-    </td>
-  </tr>
-</table>
 
 ## Join the Community
 
