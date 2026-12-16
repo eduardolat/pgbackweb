@@ -38,11 +38,11 @@ ENV \
 RUN set -e && \
     # Add PostgreSQL APT repository
     # https://www.postgresql.org/download/linux/debian/
-    apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common && \
+    apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common ca-certificates && \
     /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && \
     # Install APT packages
     apt-get update -qq && apt-get install -yqq --no-install-recommends \
-    tzdata ca-certificates wget unzip curl \
+    tzdata wget unzip curl \
     git zip p7zip-full tree ripgrep jq yq \
     dnsutils iputils-ping iproute2 netcat-openbsd procps \
     python3 python3-pip \
@@ -102,11 +102,11 @@ ENV TZ=Etc/UTC
 RUN set -e && \
     # Add PostgreSQL APT repository
     # https://www.postgresql.org/download/linux/debian/
-    apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common && \
+    apt-get update -qq && apt-get install -yqq --no-install-recommends postgresql-common ca-certificates && \
     /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && \
     # Install APT packages
     apt-get update -qq && apt-get install -yqq --no-install-recommends \
-    wget unzip tzdata ca-certificates curl iputils-ping \
+    wget unzip tzdata curl iputils-ping \
     # Install PostgreSQL clients
     postgresql-client-13 postgresql-client-14 \
     postgresql-client-15 postgresql-client-16 \
