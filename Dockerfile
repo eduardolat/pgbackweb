@@ -122,7 +122,8 @@ RUN set -e && \
 
 WORKDIR /home/nonroot
 
-COPY --from=builder --chown=nonroot:nonroot /workspaces/pgbackweb/dist/pgbackweb /usr/local/bin/pgbackweb
+COPY --from=builder --chown=nonroot:nonroot /workspaces/pgbackweb/dist/app /usr/local/bin/pgbackweb
+COPY --from=builder --chown=nonroot:nonroot /workspaces/pgbackweb/dist/change-password /usr/local/bin/change-password
 
 USER nonroot
 
