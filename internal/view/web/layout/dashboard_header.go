@@ -32,13 +32,6 @@ func dashboardHeader() nodx.Node {
 				htmx.HxSwap("outerHTML"),
 				htmx.HxTrigger("load once"),
 			),
-			nodx.A(
-				nodx.Href("https://ufobackup.uforg.dev/r/community"),
-				nodx.Target("_blank"),
-				nodx.Class("btn btn-ghost btn-neutral"),
-				component.SpanText("Join the community"),
-				lucide.ExternalLink(),
-			),
 			nodx.Button(
 				htmx.HxPost(pathutil.BuildPath("/auth/logout")),
 				htmx.HxDisabledELT("this"),
