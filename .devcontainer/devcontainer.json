@@ -9,7 +9,8 @@
       "extensions": [
         "golang.go",
         "bradlc.vscode-tailwindcss",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "varavel.vdl"
       ],
       "settings": {
         "editor.formatOnSave": true,

@@ -17,6 +17,9 @@ COPY --from=sqlc/sqlc:1.31.1 /workspace/sqlc /usr/local/bin/sqlc
 # Install goose
 COPY --from=ghcr.io/pressly/goose:v3.30.2 /usr/local/bin/goose /usr/local/bin/goose
 
+# Install vdl
+COPY --from=varavel/vdl:0.5.0 /usr/local/bin/vdl /usr/local/bin/vdl
+
 # Install task - Change to the official image when it's released
 # https://github.com/go-task/task/issues/1801
 COPY --from=ghcr.io/varavelio/container-tools/task:3.55.0 /usr/local/bin/task /usr/local/bin/task
