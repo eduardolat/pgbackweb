@@ -100,9 +100,9 @@ func dashboardAside() nodx.Node {
 			),
 
 			dashboardAsideItem(
-				lucide.Info,
-				"About",
-				pathutil.BuildPath("/dashboard/about"),
+				lucide.Download,
+				"Export data",
+				pathutil.BuildPath("/dashboard/export-data"),
 				false,
 			),
 		),

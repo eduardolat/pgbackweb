@@ -12,9 +12,6 @@
   <a href="https://github.com/eduardolat/pgbackweb/actions/workflows/ci.yaml?query=branch%3Amain">
     <img src="https://github.com/eduardolat/pgbackweb/actions/workflows/ci.yaml/badge.svg" alt="CI Status"/>
   </a>
-  <a href="https://goreportcard.com/report/eduardolat/pgbackweb">
-    <img src="https://goreportcard.com/badge/eduardolat/pgbackweb" alt="Go Report Card"/>
-  </a>
   <a href="https://github.com/eduardolat/pgbackweb/releases/latest">
     <img src="https://img.shields.io/github/release/eduardolat/pgbackweb.svg" alt="Release Version"/>
   </a>
@@ -33,8 +30,6 @@
 > **We're growing! New name, bigger future**
 >
 > PG Back Web is becoming **UFO Backup**! The new name reflects a future where the project expands beyond PostgreSQL, making powerful backups simple and accessible for everyone
->
-> Curious about the roadmap or want to shape the project's future? Join the [community](https://ufobackup.uforg.dev/r/community) to discuss ideas and influence decisions, everyone's input is welcome!
 
 ## Sponsors
 
@@ -42,13 +37,6 @@ Thank you to the following sponsors for supporting PG Back Web! Your contributio
 
 <table>
   <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="100" alt="Become a sponsor"/>
-        <br />
-        Become a sponsor
-      </a>
-    </td>
     <td align="center">
       <a href="https://fetchgoat.com?utm_source=pgbackweb&utm_medium=referral&utm_campaign=sponsorship">
         <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/assets/sponsors/FetchGoat.png" height="100" alt="FetchGoat - Simplifying Logistics"/>
@@ -73,7 +61,7 @@ PG Back Web isn't just another backup tool. It's your trusted ally in ensuring t
 - 📅 **Scheduled backups**: Set it and forget it. PG Back Web takes care of the rest.
 - 📈 **Backup monitoring**: Visualize the status of your backups with execution logs.
 - 📤 **Instant download & restore**: Restore and download your backups when you need them, directly from the web interface.
-- 🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, and 18.
+- 🖥 **Multi-version support**: Compatible with PostgreSQL 13, 14, 15, 16, 17, 18, and 19.
 - 📁 **Local & S3 storage**: Store backups locally or add as many S3 buckets as you want for greater flexibility.
 - ❤️‍🩹 **Health checks**: Automatically check the health of your databases and destinations.
 - 🔔 **Webhooks**: Get notified when a backup finishes, failed, health check fails, or other events.
@@ -136,7 +124,18 @@ You only need to configure the following environment variables:
 
 - `PBW_PATH_PREFIX`: Optional. Path prefix for the application URL. Use this when you want to serve the application under a subpath (e.g., `/pgbackweb`). Must start with `/` and not end with `/`. Default is empty.
 
+- `PBW_TRUSTED_PROXIES`: Optional. Comma-separated trusted proxy IPs or CIDRs (IPv4/IPv6), e.g. `172.20.0.10,10.50.0.0/24`. Enables client IP detection via `X-Forwarded-For`. Empty by default: forwarded headers are ignored and clients behind the same proxy share a login rate limit. Only trust proxies you control.
+
+- `PBW_WEBHOOK_ALLOWED_CIDRS`: Optional. Comma-separated IPs or CIDRs (IPv4/IPv6) that webhooks can reach besides public addresses, e.g. `10.50.0.25,172.20.0.0/24`. Empty by default. Only allow networks you control.
+
 - `TZ`: Optional. Your [timezone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). Default is `UTC`. This impacts logging, backup filenames and default timezone in the web interface.
+
+## Webhooks
+
+- Webhooks can only reach public addresses by default. To send them to a service on your own network, add its IP or CIDR to `PBW_WEBHOOK_ALLOWED_CIDRS`.
+- Webhooks connect directly to their destination and ignore `HTTP_PROXY` and `HTTPS_PROXY`.
+- Up to 64 KiB of each response body is saved; longer bodies are cut off. Responses with more than 32 KiB of headers are rejected.
+- If a webhook can't be delivered, the reason is written to the logs.
 
 ## Screenshot
 
@@ -159,59 +158,6 @@ In this link you can see a list of features that have been confirmed for future 
 <a href="https://github.com/eduardolat/pgbackweb/issues?q=is%3Aissue+is%3Aopen+label%3A%22confirmed+next+step%22">
   Next steps ⏭️
 </a>
-
-## Become a Sponsor
-
-🙏 Thank you to the incredible sponsors for supporting this project! Your contributions help keep PG Back Web running and growing. If you'd like to join and become a sponsor, please visit the [sponsorship page](https://buymeacoffee.com/eduardolat) and be part of something great! 🚀
-
-### 🥇 Gold Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="150" alt="Become a gold sponsor"/>
-        <br />
-        Become a gold sponsor
-      </a>
-    </td>
-    <td align="center">
-      <a href="https://fetchgoat.com?utm_source=pgbackweb&utm_medium=referral&utm_campaign=sponsorship">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/assets/sponsors/FetchGoat.png" height="150" alt="FetchGoat - Simplifying Logistics"/>
-        <br />
-        FetchGoat - Simplifying Logistics
-      </a>
-    </td>
-  </tr>
-</table>
-
-### 🥈 Silver Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="100" alt="Become a silver sponsor"/>
-        <br />
-        Become a silver sponsor
-      </a>
-    </td>
-  </tr>
-</table>
-
-### 🥉 Bronze Sponsors
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="https://buymeacoffee.com/eduardolat">
-        <img src="https://raw.githubusercontent.com/eduardolat/pgbackweb/refs/heads/develop/internal/view/static/images/plus-circle.png" height="80" alt="Become a bronze sponsor"/>
-        <br />
-        Become a bronze sponsor
-      </a>
-    </td>
-  </tr>
-</table>
 
 ## Join the Community
 

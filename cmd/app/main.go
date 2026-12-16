@@ -12,6 +12,7 @@ import (
 	"github.com/eduardolat/pgbackweb/internal/service"
 	"github.com/eduardolat/pgbackweb/internal/util/pathutil"
 	"github.com/eduardolat/pgbackweb/internal/view"
+	"github.com/eduardolat/pgbackweb/internal/view/middleware"
 	"github.com/labstack/echo/v4"
 )
 
@@ -47,6 +48,7 @@ func main() {
 	initSchedule(cr, servs)
 
 	app := echo.New()
+	app.IPExtractor = middleware.NewIPExtractor(env.PBW_TRUSTED_PROXIES)
 	app.HideBanner = true
 	app.HidePort = true
 	view.MountRouter(app, servs)

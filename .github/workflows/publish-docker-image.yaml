@@ -52,7 +52,8 @@ jobs:
           docker build
           --tag eduardolat/pgbackweb:${{ github.event.inputs.tag }}-${{ matrix.vars.platform }}
           --build-arg TARGETPLATFORM=linux/${{ matrix.vars.platform }}
-          --file docker/Dockerfile .
+          --target production
+          --file Dockerfile .
 
       - name: Push the Docker image
         run: docker push eduardolat/pgbackweb:${{ github.event.inputs.tag }}-${{ matrix.vars.platform }}

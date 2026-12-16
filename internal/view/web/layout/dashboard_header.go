@@ -18,7 +18,6 @@ func dashboardHeader() nodx.Node {
 		},
 		nodx.Div(
 			nodx.Class("flex justify-start items-center space-x-2"),
-			component.SupportProjectButton(component.SizeSm),
 			component.ChangeThemeButton(component.ChangeThemeButtonParams{
 				Position: component.DropdownPositionBottom,
 				Size:     component.SizeSm,
@@ -32,13 +31,6 @@ func dashboardHeader() nodx.Node {
 				htmx.HxGet(pathutil.BuildPath("/dashboard/health-button")),
 				htmx.HxSwap("outerHTML"),
 				htmx.HxTrigger("load once"),
-			),
-			nodx.A(
-				nodx.Href("https://ufobackup.uforg.dev/r/community"),
-				nodx.Target("_blank"),
-				nodx.Class("btn btn-ghost btn-neutral"),
-				component.SpanText("Join the community"),
-				lucide.ExternalLink(),
 			),
 			nodx.Button(
 				htmx.HxPost(pathutil.BuildPath("/auth/logout")),

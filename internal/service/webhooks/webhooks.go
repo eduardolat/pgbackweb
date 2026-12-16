@@ -1,6 +1,9 @@
 package webhooks
 
 import (
+	"net/http"
+
+	"github.com/eduardolat/pgbackweb/internal/config"
 	"github.com/eduardolat/pgbackweb/internal/database/dbgen"
 	"github.com/orsinium-labs/enum"
 )
@@ -45,14 +48,18 @@ var FullEventTypes = map[string]string{
 	EventTypeExecutionFailed.Value.Key:      EventTypeExecutionFailed.Value.Name,
 }
 
+// Service delivers and records configured webhooks.
 type Service struct {
-	dbgen *dbgen.Queries
+	dbgen  *dbgen.Queries
+	client *http.Client
 }
 
-func New(
-	dbgen *dbgen.Queries,
-) *Service {
+// New prepares webhook delivery with the configured network restrictions.
+func New(env config.Env, dbgen *dbgen.Queries) *Service {
+	// GetEnv rejects invalid entries; if any remain, no extra destination is allowed.
+	allowedCIDRs, _ := config.ParseIPPrefixes(env.PBW_WEBHOOK_ALLOWED_CIDRS)
 	return &Service{
-		dbgen: dbgen,
+		dbgen:  dbgen,
+		client: newHTTPClient(allowedCIDRs),
 	}
 }

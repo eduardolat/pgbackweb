@@ -7,8 +7,8 @@ tasks:
     desc: Run the CI tasks
     cmds:
       - task: deps
-      - task: fixperms
       - task: checkdeps
+      - task: format
       - task: lint
       - task: test
       - task: build
@@ -87,6 +87,11 @@ tasks:
       postgres "{{.PBW_POSTGRES_CONN_STRING}}"
       {{.CLI_ARGS}}
 
+  gen:vdl:
+    desc: Generate VDL files
+    silent: true
+    cmd: vdl generate
+
   gen:db:
     desc: Generate sqlc files
     silent: true
@@ -119,7 +124,7 @@ tasks:
     desc: Tidy the go.mod file
     cmd: go mod tidy
 
-  fmt:
+  format:
     desc: Format the go and js files
     cmds:
       - go fmt ./...
@@ -150,9 +155,3 @@ tasks:
     cmds:
       - rm -rf ./tmp
       - rm -rf ./dist
-
-  fixperms:
-    desc: Fixes the permissions of the files in the project
-    cmds:
-      - mkdir -p /workspaces && chmod -R 777 /workspaces # For dev container
-      - mkdir -p /app && chmod -R 777 /app # For prod container

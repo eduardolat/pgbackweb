@@ -12,6 +12,8 @@ dist/
 .idea/
 
 # Temp files/folders
+temp-*/
+tmp-*/
 tmp/
 temp/
 .task/
