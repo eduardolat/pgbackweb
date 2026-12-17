@@ -1,7 +1,9 @@
 {
   "typescript": {},
   "json": {},
-  "markdown": {},
+  "markdown": {
+    "textWrap": "always"
+  },
   "sql": {
     "dialect": "sqlite",
     "casing": "upper"
