@@ -105,6 +105,23 @@ func (s *Service) RunExecution(ctx context.Context, backupID uuid.UUID) error {
 			IfExists:   back.BackupOptIfExists,
 			Create:     back.BackupOptCreate,
 			NoComments: back.BackupOptNoComments,
+			OnVersionChange: func(newVersion string) {
+				persistCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+				defer cancel()
+				changed, persistErr := s.autoUpdateDatabasePGVersion(persistCtx, dbgen.ExecutionsServiceAutoUpdateDatabasePGVersionParams{
+					BackupID:         backupID,
+					DatabaseID:       back.DatabaseID,
+					OldVersion:       back.DatabasePgVersion,
+					NewVersion:       newVersion,
+					ConnectionString: back.DecryptedDatabaseConnectionString,
+					EncryptionKey:    s.env.PBW_ENCRYPTION_KEY,
+				})
+				if persistErr != nil {
+					logger.Error("automatic pg_dump retry succeeded but version could not be saved", logger.KV{"backup_id": backupID.String(), "old_version": back.DatabasePgVersion, "new_version": newVersion})
+					return
+				}
+				logger.Info("automatic pg_dump version retry succeeded", logger.KV{"backup_id": backupID.String(), "old_version": back.DatabasePgVersion, "new_version": newVersion, "configuration_updated": changed})
+			},
 		},
 	)
 
