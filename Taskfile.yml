@@ -32,12 +32,13 @@ tasks:
     desc: Build and run the project
     cmds:
       - task: build
-      - echo "TODO"
+      - ./dist/ufo-backup
 
   build:
     desc: Build the project
     cmds:
-      - echo "TODO"
+      - mkdir -p ./dist
+      - cd ./backend && go build -o ../dist/ufo-backup ./cmd/ufo-backup
 
   format:
     desc: Format all code
