@@ -1,0 +1,113 @@
+# Formatting is owned by dprint (see ../dprint.json), so no formatters
+# are enabled here: this file only configures linters.
+
+version: "2"
+
+run:
+  timeout: 5m
+  relative-path-mode: gomod
+  tests: true
+
+linters:
+  default: none
+  enable:
+    # Core correctness (inspired by varavelio/vdl).
+    - govet
+    - errcheck
+    - ineffassign
+    - staticcheck
+    - unused
+    - modernize
+    - bodyclose
+    - godoclint
+    - godot
+    - errorlint
+    - nilerr
+    - nilnesserr
+    - durationcheck
+    - makezero
+    - noctx
+    - nolintlint
+    # Security, concurrency and bug-prone patterns.
+    - gosec
+    - bidichk
+    - gocritic
+    - revive
+    - forcetypeassert
+    - nilnil
+    - errchkjson
+    - errname
+    - wrapcheck
+    - dogsled
+    - wastedassign
+    - unconvert
+    - unparam
+    - predeclared
+    - reassign
+    - gochecknoglobals
+    - gochecknoinits
+    - gocheckcompilerdirectives
+    - containedctx
+    - contextcheck
+    - fatcontext
+    # SQL and database access.
+    - sqlclosecheck
+    - rowserrcheck
+    - unqueryvet
+    # Exhaustiveness and struct tags.
+    - exhaustive
+    - musttag
+    # Complexity guards.
+    - funlen
+    - gocyclo
+    - nestif
+    # Performance and modernisation hints.
+    - copyloopvar
+    - exptostd
+    - intrange
+    - mirror
+    - perfsprint
+    - prealloc
+    - usestdlibvars
+    # Readability that catches real mistakes.
+    - asciicheck
+    - dupword
+    - misspell
+    - iotamixing
+    - goprintffuncname
+    - canonicalheader
+    - nosprintfhostport
+    - nakedret
+    - gomoddirectives
+    - lll
+    - loggercheck
+    # Test quality.
+    - paralleltest
+    - tparallel
+    - testableexamples
+    - thelper
+    - usetesting
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+    funlen:
+      lines: 100
+      statements: 50
+    gocyclo:
+      min-complexity: 20
+    lll:
+      line-length: 120
+      tab-width: 4
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$

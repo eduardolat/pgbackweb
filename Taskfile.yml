@@ -58,6 +58,7 @@ tasks:
     desc: Lint all code
     cmds:
       - dprint check --config ./dprint.json --log-level warn
+      - cd ./backend && golangci-lint run ./...
 
   test:
     desc: Run all tests
