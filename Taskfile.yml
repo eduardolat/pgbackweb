@@ -62,4 +62,5 @@ tasks:
   test:
     desc: Run all tests
     cmds:
-      - echo "TODO"
+      - cd ./backend && go test -v ./...
+      - cd ./backend && CGO_ENABLED=1 go test -race -v ./...
