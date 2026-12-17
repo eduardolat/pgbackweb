@@ -1,46 +1,37 @@
 {
-  "dockerComposeFile": "./compose.yaml",
-  "service": "devcontainer",
-  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "target": "devcontainer"
+  },
   "remoteUser": "root",
   "postCreateCommand": "bash ./.devcontainer/post-create.sh",
   "customizations": {
     "vscode": {
       "extensions": [
+        "varavel.vdl",
         "golang.go",
+        "ms-python.python",
+        "svelte.svelte-vscode",
         "bradlc.vscode-tailwindcss",
-        "esbenp.prettier-vscode",
-        "varavel.vdl"
+        "dprint.dprint"
       ],
       "settings": {
         "editor.formatOnSave": true,
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.defaultFormatter": "dprint.dprint",
 
-        // https://github.com/varavelio/nodxgo#tailwind-css
+        "css.validate": false,
         "files.associations": {
           "*.css": "tailwindcss"
         },
-        "tailwindCSS.includeLanguages": {
-          "go": "go"
-        },
-        "tailwindCSS.experimental.classRegex": [
-          ["Class\\(([^)]*)\\)", "[\"`]([^\"`]*)[\"`]"], // Class("...") or Class(`...`)
-          ["ClassMap\\{([^)]*)\\}", "[\"`]([^\"`]*)[\"`]"] // ClassMap{"..."} or ClassMap{`...`}
-        ],
 
         // https://golangci-lint.run/docs/welcome/integrations/#visual-studio-code
-        "[go]": {
-          "editor.defaultFormatter": "golang.go"
-        },
         "go.useLanguageServer": true,
         "go.testFlags": ["-v"],
         "go.lintTool": "golangci-lint",
-        "go.lintFlags": ["--path-mode=abs", "--fast-only"],
-        "go.formatTool": "custom",
-        "go.alternateTools": {
-          "customFormatter": "golangci-lint"
-        },
-        "go.formatFlags": ["fmt", "--stdin"]
+        "go.lintFlags": [
+          "--path-mode=abs",
+          "--fast-only"
+        ]
       }
     }
   }

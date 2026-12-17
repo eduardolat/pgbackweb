@@ -1,8 +1,0 @@
-html {
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-
-.table tbody tr {
-  @apply hover:bg-base-200;
-}
