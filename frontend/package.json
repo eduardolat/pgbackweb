@@ -13,5 +13,7 @@
   "license": "AGPL-3.0",
   "author": "Varavel",
   "type": "module",
-  "scripts": {}
+  "scripts": {
+    "-": "Run commands using the root's Taskfile.yml file"
+  }
 }
