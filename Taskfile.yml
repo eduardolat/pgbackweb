@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+#####################################################################
+# Docs: https://taskfile.dev                                        #
+#                                                                   #
+# Use npx with the "--no" argument to ensure that dependencies with #
+# versions different from those in package.json are not downloaded. #
+#####################################################################
+
+version: "3"
+
+tasks:
+  default:
+    desc: List all available tasks
+    cmd: task --list-all
+
+  deps:
+    desc: Install all development dependencies
+    cmds:
+      - cd ./backend && go mod download
+      - cd ./frontend && npm install
+
+  ci:
+    desc: Run all CI checks (format)
+    cmds:
+      - task: format
+
+  format:
+    desc: Format all code
+    cmds:
+      - dprint fmt --config ./dprint.json --log-level warn
+      - vdl format ./**/*.vdl
