@@ -1,0 +1,17 @@
+{
+  "name": "ufo-backup-frontend",
+  "version": "0.0.0",
+  "private": "true",
+  "homepage": "https://github.com/varavelio/ufo-backup#readme",
+  "bugs": {
+    "url": "https://github.com/varavelio/ufo-backup/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/varavelio/ufo-backup.git"
+  },
+  "license": "AGPL-3.0",
+  "author": "Varavel",
+  "type": "module",
+  "scripts": {}
+}
