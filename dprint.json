@@ -1,6 +1,8 @@
 {
   "typescript": {},
-  "json": {},
+  "json": {
+    "trailingCommas": "never"
+  },
   "markdown": {
     "textWrap": "always"
   },
