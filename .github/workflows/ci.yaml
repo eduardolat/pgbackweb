@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+
+jobs:
+  ci:
+    name: Run CI Task
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run CI Task
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: /bin/bash -c "task ci"
