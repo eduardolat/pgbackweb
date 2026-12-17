@@ -75,7 +75,7 @@ RUN set -e && \
     mkdir /backups && \
     chmod 777 /backups
 
-WORKDIR /workspaces/ufobackup
+WORKDIR /workspaces/ufo-backup
 
 ################
 # DEVCONTAINER #
