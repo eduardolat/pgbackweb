@@ -4,7 +4,8 @@
     "trailingCommas": "never"
   },
   "markdown": {
-    "textWrap": "always"
+    "textWrap": "always",
+    "wrapCodeSpans": false
   },
   "sql": {
     "dialect": "sqlite",
