@@ -37,8 +37,16 @@ tasks:
   build:
     desc: Build the project
     cmds:
+      - rm -rf ./dist
       - mkdir -p ./dist
       - cd ./backend && go build -o ../dist/ufo-backup ./cmd/ufo-backup
+
+  build:prod:
+    desc: Build the project for production
+    cmds:
+      - rm -rf ./dist
+      - mkdir -p ./dist
+      - cd ./backend && CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags="-s -w" -o ../dist/ufo-backup ./cmd/ufo-backup
 
   format:
     desc: Format all code
