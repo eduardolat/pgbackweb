@@ -28,5 +28,5 @@ chmod -R 777 /workspaces
 # Configure git
 git config core.fileMode false
 
-# Install project dependencies
+# Install development dependencies
 task deps

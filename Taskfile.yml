@@ -15,18 +15,42 @@ tasks:
     cmd: task --list-all
 
   deps:
-    desc: Install all development dependencies
+    desc: Install development dependencies
     cmds:
       - cd ./backend && go mod download
-      - cd ./frontend && npm install
+      - cd ./frontend && npm ci
 
   ci:
-    desc: Run all CI checks (format)
+    desc: Run all CI checks (format, lint, test, build)
     cmds:
       - task: format
+      - task: lint
+      - task: test
+      - task: build
+
+  run:
+    desc: Build and run the project
+    cmds:
+      - task: build
+      - echo "TODO"
+
+  build:
+    desc: Build the project
+    cmds:
+      - echo "TODO"
 
   format:
     desc: Format all code
     cmds:
       - dprint fmt --config ./dprint.json --log-level warn
       - vdl format ./**/*.vdl
+
+  lint:
+    desc: Lint all code
+    cmds:
+      - dprint check --config ./dprint.json --log-level warn
+
+  test:
+    desc: Run all tests
+    cmds:
+      - echo "TODO"
